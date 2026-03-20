@@ -13,8 +13,10 @@ I'll be using the development of this application to explore some sound processi
    ```
 3. Start whistling into your microphone
 4. The application will:
+   - open a lightweight real-time GUI (if SDL2 is installed)
    - print detected frequency and confidence in the terminal
    - send MIDI note on/off events to the default MIDI output (or a virtual port)
+5. Close the GUI window to stop the entire app cleanly
 
 You can connect the output to a DAW (e.g. via a virtual MIDI device) to control instruments in real time.
 
@@ -27,6 +29,7 @@ You can connect the output to a DAW (e.g. via a virtual MIDI device) to control 
 ```bash
 sudo apt update
 sudo apt install libasound2-dev libjack-jackd2-dev
+sudo apt install libasound2-dev libjack-jackd2-dev libsdl2-dev
 ```
 
 ---
@@ -51,25 +54,3 @@ make -j
 
 - A working microphone
 - A MIDI-compatible target (DAW, synth, or virtual MIDI port)
-
----
-
-## Notes
-
-- The current implementation is **monophonic** (one note at a time)
-- Pitch detection is based on a **YIN-style algorithm**
-- Performance and accuracy depend on:
-  - microphone quality
-  - background noise
-  - stability of the whistle
-
-This project is primarily exploratory and will likely evolve with:
-- better smoothing / note tracking
-- pitch bend support
-- improved robustness to noise
-
----
-
-## Disclaimer
-
-This project was developed with the assistance of ChatGPT (OpenAI), which was used for code scaffolding, debugging, and exploring signal processing concepts.

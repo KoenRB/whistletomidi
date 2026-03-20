@@ -25,6 +25,8 @@ elseif (WIN32)
     target_compile_definitions(rtaudio PRIVATE __WINDOWS_WASAPI__)
 endif()
 
+find_package(SDL2 QUIET)
+
 add_executable(whistle_to_midi
     src/main.cpp
     src/AudioEngine.cpp
@@ -36,6 +38,13 @@ add_executable(whistle_to_midi
 target_include_directories(whistle_to_midi PRIVATE src)
 
 target_link_libraries(whistle_to_midi
+    PRIVATE
     rtaudio
     rtmidi
 )
+
+if (SDL2_FOUND)
+    target_sources(whistle_to_midi PRIVATE src/GuiWindow.cpp)
+    target_compile_definitions(whistle_to_midi PRIVATE WHISTLE_TO_MIDI_ENABLE_GUI=1)
+    target_link_libraries(whistle_to_midi PRIVATE SDL2::SDL2)
+endif()
