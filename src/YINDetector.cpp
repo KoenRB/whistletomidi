@@ -64,7 +64,7 @@ PitchResult YINDetector::process(std::span<const float> samples, int sampleRate)
     if (bestTau > 0) {
         result.frequencyHz = static_cast<float>(sampleRate) / static_cast<float>(bestTau);
         result.confidence = 1.0f - std::clamp(cmndf_[bestTau], 0.0f, 1.0f);
-        result.voiced = result.confidence > 0.7f;
+        result.voiced = result.confidence > 0.85f;
     }
 
     return result;
